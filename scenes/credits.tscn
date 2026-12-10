@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://b88hjsa0vnvsd"]
+
+[ext_resource type="FontFile" uid="uid://bkbovwf8e0q8a" path="res://assets/font.otf" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://caepijttdpipu" path="res://scripts/credits.gd" id="1_2ckv8"]
+
+[sub_resource type="Animation" id="Animation_0bpdh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("created_by:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2ckv8"]
+resource_name = "text"
+length = 6.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("created_by:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 2.3, 4.3, 6.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ctdu"]
+_data = {
+&"RESET": SubResource("Animation_0bpdh"),
+&"text": SubResource("Animation_2ckv8")
+}
+
+[node name="credits" type="Node"]
+script = ExtResource("1_2ckv8")
+
+[node name="background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+
+[node name="created_by" type="Label" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 106.0
+offset_top = 219.0
+offset_right = 538.0
+offset_bottom = 265.0
+theme_override_fonts/font = ExtResource("1_0bpdh")
+theme_override_font_sizes/font_size = 48
+text = "Game by FroggyWad"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0ctdu")
+}
+autoplay = "text"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

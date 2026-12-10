@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3o2a3xrw7vi5"]
+
+[ext_resource type="Texture2D" uid="uid://dw3lhgddrktvx" path="res://assets/pop-ups/question.png" id="1_lbxbb"]
+[ext_resource type="Script" uid="uid://bw58v4g0scpnb" path="res://scripts/question.gd" id="2_q1bpy"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="3_ewxi8"]
+[ext_resource type="AudioStream" uid="uid://dmrj1nj3v4fv3" path="res://assets/sounds/open.mp3" id="4_24eut"]
+
+[node name="question" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_lbxbb")
+script = ExtResource("2_q1bpy")
+
+[node name="yes" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 49.0
+offset_top = 72.0
+offset_right = 103.0
+offset_bottom = 99.0
+
+[node name="no" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 148.0
+offset_top = 72.0
+offset_right = 202.0
+offset_bottom = 99.0
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ewxi8")
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_24eut")
+autoplay = true
+
+[connection signal="pressed" from="yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="no" to="." method="_on_no_pressed"]

@@ -1,0 +1,76 @@
+[gd_scene load_steps=16 format=3 uid="uid://g3nu15lsubke"]
+
+[ext_resource type="Script" uid="uid://c6ryqfc0qkan3" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://bge3do74sdc3d" path="res://assets/Background.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dxpr78kbbdks0" path="res://scenes/popups/big.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://dveesmenc7ren" path="res://scripts/spawn_manager.gd" id="2_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://te8ccfp54tjj" path="res://scenes/popups/basic.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dn0ux1sw4a474" path="res://scenes/popups/bouncing.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://v580hq108kmu" path="res://scenes/popups/growing.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://c3o2a3xrw7vi5" path="res://scenes/popups/question.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bvsubmlsm5baj" path="res://scenes/popups/cloner.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://c3i7xow1x5mnl" path="res://scenes/popups/balloon.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://c614ny1iht6e0" path="res://scenes/popups/pet_the_dog.tscn" id="10_vtaks"]
+[ext_resource type="PackedScene" uid="uid://dd1jtj31badvm" path="res://scenes/popups/happy_birthday.tscn" id="11_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://ctx8kmg2ljvnn" path="res://scenes/popups/password.tscn" id="12_dinhu"]
+[ext_resource type="FontFile" uid="uid://bkbovwf8e0q8a" path="res://assets/font.otf" id="14_trtic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(568, 360)
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_gee14")
+
+[node name="spawn_manager" type="Node" parent="."]
+script = ExtResource("2_u5sy4")
+easy_popups = Array[PackedScene]([ExtResource("2_yqjtg"), ExtResource("2_lnu2h"), ExtResource("3_lbhrr"), ExtResource("5_iywne")])
+med_popups = Array[PackedScene]([ExtResource("9_0tnpc"), ExtResource("6_p57ef")])
+hard_popups = Array[PackedScene]([ExtResource("7_u5sy4"), ExtResource("11_kvpfn"), ExtResource("12_dinhu"), ExtResource("10_vtaks")])
+
+[node name="spawn_timer" type="Timer" parent="spawn_manager"]
+
+[node name="spawn_zone" type="Area2D" parent="spawn_manager"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn_manager/spawn_zone"]
+position = Vector2(316, 220)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(320, 240)
+texture = ExtResource("1_uwrxv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="scan_progress" type="Label" parent="."]
+offset_left = 101.0
+offset_top = 447.0
+offset_right = 272.0
+offset_bottom = 471.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_trtic")
+theme_override_font_sizes/font_size = 24
+text = "Scan progress: 0%"
+
+[node name="window_amount" type="Label" parent="."]
+offset_left = 419.0
+offset_top = 447.0
+offset_right = 530.0
+offset_bottom = 471.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_trtic")
+theme_override_font_sizes/font_size = 24
+text = "Windows: 0"
+
+[node name="danger_flash" type="ColorRect" parent="."]
+z_index = 100
+offset_right = 640.0
+offset_bottom = 480.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(1, 0, 0, 0)
+
+[connection signal="timeout" from="spawn_manager/spawn_timer" to="spawn_manager" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

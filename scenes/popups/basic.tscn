@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://te8ccfp54tjj"]
+
+[ext_resource type="Texture2D" uid="uid://t8suobryufoa" path="res://assets/pop-ups/basic.png" id="1_4p7rm"]
+[ext_resource type="Script" uid="uid://bttthcy7grqbr" path="res://scripts/basic.gd" id="2_70ca3"]
+[ext_resource type="Texture2D" uid="uid://d1ugflrbd2x88" path="res://assets/pop-ups/text/free toaster text.png" id="3_hwydk"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="4_70ca3"]
+[ext_resource type="AudioStream" uid="uid://dmrj1nj3v4fv3" path="res://assets/sounds/open.mp3" id="5_hwydk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8gpi"]
+atlas = ExtResource("3_hwydk")
+region = Rect2(0, 0, 450, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6htt3"]
+atlas = ExtResource("3_hwydk")
+region = Rect2(450, 0, 450, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of0bf"]
+atlas = ExtResource("3_hwydk")
+region = Rect2(900, 0, 450, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvsln"]
+atlas = ExtResource("3_hwydk")
+region = Rect2(1350, 0, 450, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg4qk"]
+atlas = ExtResource("3_hwydk")
+region = Rect2(1800, 0, 450, 90)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g1st5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8gpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6htt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_of0bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvsln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg4qk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="basic" type="TextureButton"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_4p7rm")
+script = ExtResource("2_70ca3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(153, 67)
+scale = Vector2(0.64166665, 0.64166665)
+sprite_frames = SubResource("SpriteFrames_g1st5")
+autoplay = "default"
+frame_progress = 0.9927619
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_70ca3")
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_hwydk")
+autoplay = true
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

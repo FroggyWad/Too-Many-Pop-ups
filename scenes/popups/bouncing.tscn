@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://dn0ux1sw4a474"]
+
+[ext_resource type="Texture2D" uid="uid://bt37lyxbratey" path="res://assets/pop-ups/bouncing.png" id="1_04a7p"]
+[ext_resource type="Script" uid="uid://c4kte3chodoa1" path="res://scripts/bouncing.gd" id="2_fcxq7"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="3_fcxq7"]
+[ext_resource type="AudioStream" uid="uid://dg3rlbb15ua2f" path="res://assets/sounds/cat-call.mp3" id="4_30ym2"]
+[ext_resource type="AudioStream" uid="uid://u8hdd43vtubq" path="res://assets/sounds/boing.mp3" id="5_y5ec1"]
+
+[node name="bouncing" type="TextureButton"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_04a7p")
+script = ExtResource("2_fcxq7")
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fcxq7")
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_30ym2")
+autoplay = true
+
+[node name="bounce" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_y5ec1")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

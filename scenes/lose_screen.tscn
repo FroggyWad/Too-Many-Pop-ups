@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdnju2i0p2gpe"]
+
+[ext_resource type="Script" uid="uid://c6go38paygrko" path="res://scripts/lose_screen.gd" id="1_1n1m7"]
+[ext_resource type="Texture2D" uid="uid://cydjl1oniq6ti" path="res://assets/blue screen of death.png" id="1_uglf1"]
+
+[node name="lose_screen" type="Node"]
+script = ExtResource("1_1n1m7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(320, 240)
+texture = ExtResource("1_uglf1")
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 640.0
+offset_bottom = 480.0
+disabled = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

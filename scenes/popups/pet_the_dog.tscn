@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://c614ny1iht6e0"]
+
+[ext_resource type="Texture2D" uid="uid://dgnki0n0qd8gm" path="res://assets/pop-ups/pet the dog.png" id="1_kmpob"]
+[ext_resource type="Script" uid="uid://g0j8leo6macj" path="res://scripts/pet_the_dog.gd" id="2_1tjmf"]
+[ext_resource type="Texture2D" uid="uid://cm85p6o4res4j" path="res://assets/pop-ups/animated elem/dog.png" id="2_nllr1"]
+[ext_resource type="FontFile" uid="uid://bkbovwf8e0q8a" path="res://assets/font.otf" id="3_nllr1"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="5_tp6d2"]
+[ext_resource type="AudioStream" uid="uid://dsa20yo48tnq" path="res://assets/sounds/bark.mp3" id="6_iyobx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tjmf"]
+atlas = ExtResource("2_nllr1")
+region = Rect2(0, 0, 222, 239)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp6d2"]
+atlas = ExtResource("2_nllr1")
+region = Rect2(222, 0, 222, 239)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyobx"]
+atlas = ExtResource("2_nllr1")
+region = Rect2(444, 0, 222, 239)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yt8gj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tjmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp6d2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyobx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="pet the dog" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_kmpob")
+script = ExtResource("2_1tjmf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(147.62502, 147.32715)
+scale = Vector2(0.48986492, 0.48986495)
+sprite_frames = SubResource("SpriteFrames_yt8gj")
+autoplay = "default"
+frame_progress = 0.67700005
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 207.0
+offset_right = 173.0
+offset_bottom = 231.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_nllr1")
+theme_override_font_sizes/font_size = 24
+text = "(0/3)"
+
+[node name="Button" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 93.0
+offset_top = 87.0
+offset_right = 201.0
+offset_bottom = 208.0
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_tp6d2")
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_iyobx")
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

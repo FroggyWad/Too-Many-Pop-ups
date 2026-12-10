@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://da00xl2lyhas8"]
+
+[ext_resource type="Script" uid="uid://icl7qd15rpsl" path="res://scripts/menu.gd" id="1_con2f"]
+[ext_resource type="Texture2D" uid="uid://bge3do74sdc3d" path="res://assets/Background.png" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://bb3vx0a4ryc5s" path="res://assets/menu_buttons.png" id="2_vjb58"]
+[ext_resource type="AudioStream" uid="uid://0la81x5iux70" path="res://assets/sounds/windows-95-original-mp3-untouched.mp3" id="4_mhnvy"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="5_4ytvr"]
+
+[node name="menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_con2f")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(320, 240)
+texture = ExtResource("1_yqeox")
+
+[node name="MenuButtons" type="Sprite2D" parent="."]
+position = Vector2(320, 217)
+texture = ExtResource("2_vjb58")
+
+[node name="yes" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 244.0
+offset_top = 240.0
+offset_right = 311.0
+offset_bottom = 270.0
+
+[node name="no" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 330.0
+offset_top = 240.0
+offset_right = 397.0
+offset_bottom = 270.0
+
+[node name="start" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_mhnvy")
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_4ytvr")
+
+[connection signal="pressed" from="yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="no" to="." method="_on_no_pressed"]

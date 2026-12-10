@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://v580hq108kmu"]
+
+[ext_resource type="Texture2D" uid="uid://pbn6roqay8n6" path="res://assets/pop-ups/growing.png" id="1_i5umu"]
+[ext_resource type="Script" uid="uid://bd1mvpst1ns6q" path="res://scripts/growing.gd" id="2_f3dud"]
+[ext_resource type="AudioStream" uid="uid://dsght3csfrgw1" path="res://assets/sounds/mouse click.mp3" id="3_afen6"]
+[ext_resource type="AudioStream" uid="uid://cajjh4ub8073a" path="res://assets/sounds/stretching.mp3" id="4_nofu0"]
+
+[node name="growing" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_i5umu")
+script = ExtResource("2_f3dud")
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_afen6")
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_nofu0")
+autoplay = true
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

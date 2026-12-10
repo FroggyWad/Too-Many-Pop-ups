@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdx3vweii3n81"]
+
+[ext_resource type="Texture2D" uid="uid://nlrr2xd00p22" path="res://assets/wake_up.png" id="1_m5pd1"]
+
+[node name="wake_up" type="Sprite2D"]
+texture = ExtResource("1_m5pd1")
